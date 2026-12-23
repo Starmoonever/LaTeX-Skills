@@ -1,0 +1,84 @@
+% !TeX program = xelatex
+\documentclass[UTF8,12pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\input{fonts.tex}
+\setCJKsansfont{SimHei}
+\usepackage[unicode,hidelinks]{hyperref}
+\renewcommand{\footnotesize}{\fontsize{9}{11}\selectfont}
+\pagestyle{plain}
+\raggedbottom
+\usepackage{tikz}
+\definecolor{ink}{HTML}{173454}
+\definecolor{accent}{HTML}{08776F}
+\ctexset{section/format=\large\heiti\color{ink},section/beforeskip=12pt,section/afterskip=5pt}
+\newtheorem{claim}{命题}
+\setlength{\parskip}{3pt}
+\begin{document}
+\noindent{\color{accent}\sffamily\bfseries ECONOMETRICS \quad / \quad 01}\hfill{\kaishu 计量经济学讲义}\par
+{\color{ink}\noindent\rule{\linewidth}{1pt}}\par
+{\noindent\LARGE\heiti 线性回归模型与最小二乘估计\par}
+\medskip
+五名同学的练习时长和测验成绩之间有什么关系？下面用构造的五组数据，从图形、计算和矩阵三个角度回答这个问题。
+{\ctexset{section/format=\large\heiti\color{black}}\hypersetup{linkcolor=black}\tableofcontents}
+\section{一条直线怎样贴近五个点}
+令 $x$ 表示练习时长（小时），$y$ 表示得分（满分 10 分）。竖直虚线表示每个观测值与拟合值之差，也叫残差。
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=.54cm]
+\foreach \j in {2,4,6}{\draw[black!12] (0,\j)--(5.8,\j);\node[left] at (0,\j){\small\j};}
+\draw[->] (0,0)--(5.95,0) node[right]{\small 小时};
+\draw[->] (0,0)--(0,7.4) node[above]{\small 得分};
+\draw[thick,accent] (0,1.6)--(5.7,6.16);
+\foreach \i/\j in {1/2,2/4,3/3,4/6,5/5}{
+\node[below] at (\i,0){\small\i};
+\draw[dashed,ink] (\i,\j)--(\i,{1.6+.8*\i});
+\fill[ink] (\i,\j) circle (2.7pt);}
+\node[accent,anchor=west] at (.45,6.1){$\hat y=1.6+0.8x$};
+\end{tikzpicture}
+\end{center}
+\section{从残差平方和求斜率}
+选取截距 $a$ 和斜率 $b$ 使 $Q(a,b)=\sum_{i=1}^5(y_i-a-bx_i)^2$ 最小。对 $a$ 求偏导并令其为零，得到 $a=\bar y-b\bar x$。代回后对 $b$ 求导可得
+\[
+ \hat b=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2}
+ =\frac{8}{10}=0.8,\qquad \hat a=4-0.8\times 3=1.6.
+\]
+在这组样本中，练习时长每相差一小时，拟合分数相差 $0.8$ 分。学习基础等因素可能同时影响时长和成绩，斜率本身无法说明增加练习的因果效果。
+\newpage
+\noindent{\color{accent}\sffamily\bfseries ECONOMETRICS \quad / \quad 01}\hfill{\kaishu 从标量到矩阵}\par
+{\color{ink}\noindent\rule{\linewidth}{1pt}}
+\section{用矩阵写出最小二乘解}
+将常数项和时长排成矩阵 $X$ 的两列，记观测向量为 $y$，系数向量为 $\beta=(a,b)^\top$。上述问题可写成最小化 $\|y-X\beta\|_2^2$。
+\begin{claim}
+若 $X$ 列满秩，最小二乘解唯一，且满足
+\[
+  \hat\beta=(X^\top X)^{-1}X^\top y.
+\]
+\end{claim}
+\noindent\textbf{证明}\quad
+将目标函数展开并求梯度，可得
+\begin{align*}
+ Q(\beta)&=y^\top y-2\beta^\top X^\top y+\beta^\top X^\top X\beta,\\
+ \nabla Q(\beta)&=2X^\top X\beta-2X^\top y.
+\end{align*}
+对任意非零向量 $v$，列满秩保证 $v^\top X^\top Xv=\|Xv\|_2^2>0$。于是目标函数严格凸，令梯度为零即得唯一解。\hfill\rule{5pt}{5pt}
+\section{代回数据检验结果}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+观测编号 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+时长 $x_i$ & 1 & 2 & 3 & 4 & 5\\
+得分 $y_i$ & 2 & 4 & 3 & 6 & 5\\
+拟合值 $\hat y_i$ & 2.4 & 3.2 & 4.0 & 4.8 & 5.6\\
+残差 $e_i$ & $-0.4$ & $0.8$ & $-1.0$ & $1.2$ & $-0.6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{例题}\quad 求决定系数，并解释为什么表中的残差之和恰好为零。
+\par\noindent\textbf{解答}\quad 残差平方和为 $3.6$，总离差平方和为 $10$，故
+\[
+ R^2=1-\frac{\sum_i e_i^2}{\sum_i(y_i-\bar y)^2}=1-\frac{3.6}{10}=0.64.
+\]
+由一阶条件 $X^\top e=0$，残差向量与 $X$ 的每一列正交。第一列全为 1，因此 $\sum_i e_i=0$。若去掉截距，这一性质通常不再成立。
+\par\medskip\noindent{\small\kaishu 延伸阅读\quad James, Witten, Hastie \& Tibshirani (2021). \textit{An Introduction to Statistical Learning}, 2nd ed., Springer, Ch.~3.}
+\end{document}

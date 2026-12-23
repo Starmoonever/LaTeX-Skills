@@ -1,0 +1,13 @@
+**/build/
+**/.history/
+**/__pycache__/
+*.py[cod]
+*.synctex.gz
+*.aux
+*.log
+*.nav
+*.snm
+*.toc
+*.out
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+interface:
+  display_name: "南开大学 Beamer 幻灯片"
+  short_description: "以南开风格制作课程展示、研究汇报和答辩幻灯片，支持自定版式"
+  default_prompt: "使用 $nankai-beamer 把这篇论文做成适合课堂展示的南开 Beamer 幻灯片。"

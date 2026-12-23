@@ -1,0 +1,18 @@
+% !TeX program = xelatex
+\documentclass[UTF8,@@size@@,@@paper@@,fontset=@@fontset@@]{ctexart}
+\usepackage[margin=@@margin@@]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\input{fonts.tex}
+@@sans@@
+\usepackage[unicode,hidelinks]{hyperref}
+\renewcommand{\footnotesize}{\fontsize{9}{11}\selectfont}
+\pagestyle{plain}
+\raggedbottom
+\newcommand{\solution}{\par\noindent\textbf{解答}\quad}
+\begin{document}
+\section*{习题}
+\begin{enumerate}
+\item 求等差数列前 $n$ 项和。
+\solution 首尾配对得 $S_n=n(a_1+a_n)/2$。
+\end{enumerate}
+\end{document}

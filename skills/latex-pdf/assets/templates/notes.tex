@@ -1,0 +1,16 @@
+% !TeX program = xelatex
+\documentclass[UTF8,@@size@@,@@paper@@,fontset=@@fontset@@]{ctexart}
+\usepackage[margin=@@margin@@]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\input{fonts.tex}
+@@sans@@
+\usepackage[unicode,hidelinks]{hyperref}
+\renewcommand{\footnotesize}{\fontsize{9}{11}\selectfont}
+\pagestyle{plain}
+\raggedbottom
+\newtheorem{theorem}{定理}[section]
+\begin{document}
+\section{学习笔记}
+\begin{theorem}若 $a,b\in\mathbb R$，则 $2ab\leq a^2+b^2$。\end{theorem}
+\noindent\textbf{证明}\quad 展开 $(a-b)^2\geq 0$ 即得。
+\end{document}

@@ -1,0 +1,23 @@
+% Independently composed portable theme for academic talks.
+\ProvidesPackage{NankaiBeamer}
+\definecolor{nankai}{RGB}{126,12,110}
+\useoutertheme[subsection=false]{smoothbars}
+\useinnertheme{circles}
+\setbeamercolor{structure}{fg=nankai}
+\setbeamercolor{palette primary}{bg=nankai,fg=white}
+\setbeamercolor{palette secondary}{bg=nankai!82!black,fg=white}
+\setbeamercolor{palette tertiary}{bg=nankai!70!black,fg=white}
+\setbeamercolor{palette quaternary}{bg=nankai!60!black,fg=white}
+\setbeamercolor{frametitle}{bg=nankai,fg=white}
+\setbeamercolor{title}{bg=nankai,fg=white}
+\setbeamercolor{block title}{bg=nankai,fg=white}
+\setbeamercolor{block body}{bg=nankai!4}
+\setbeamercolor{strip}{fg=nankai,bg=nankai!7}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1ex,leftskip=6mm,rightskip=6mm]{strip}%
+  \kaishu\insertshortauthor\hfill\insertshortinstitute
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1ex,leftskip=6mm,rightskip=6mm]{palette primary}%
+  \kaishu\insertshorttitle\hfill\insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}}
+\endinput

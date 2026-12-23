@@ -1,0 +1,16 @@
+% !TeX program = xelatex
+\documentclass[UTF8,@@size@@,@@paper@@,fontset=@@fontset@@]{ctexart}
+\usepackage[margin=@@margin@@]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\input{fonts.tex}
+@@sans@@
+\usepackage[unicode,hidelinks]{hyperref}
+\renewcommand{\footnotesize}{\fontsize{9}{11}\selectfont}
+\pagestyle{plain}
+\raggedbottom
+\newtheorem{example}{例}[section]
+\begin{document}
+{\hypersetup{linkcolor=black}\tableofcontents}
+\section{基本概念}
+\begin{example}给出具体问题及其解法。\end{example}
+\end{document}

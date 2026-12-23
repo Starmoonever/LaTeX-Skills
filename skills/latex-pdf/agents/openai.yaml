@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX 文档撰写与排版"
+  short_description: "用 XeLaTeX 撰写论文、讲义、笔记和习题，编译并逐页检查 PDF"
+  default_prompt: "使用 $latex-pdf 把当前材料整理成带目录、例题与推导的复习讲义，交付源文件和 PDF。"

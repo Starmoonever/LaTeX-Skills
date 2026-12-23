@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+\documentclass[UTF8,@@size@@,aspectratio=@@aspect@@,fontset=@@fontset@@]{ctexbeamer}
+\usepackage{NankaiBeamer}
+\usepackage{booktabs,tikz}
+\usefonttheme{professionalfonts}
+\input{fonts.tex}
+@@sans@@
+\AtBeginSection[]{}
+\AtBeginSubsection[]{}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamerfont{subtitle}{family=\kaishu}
+\setbeamerfont{frametitle}{family=\kaishu,size=\large}
+\setbeamerfont{title}{family=\kaishu}
+
+\newcommand{\closingface}{\kaishu}
+@@closing@@
+\newcommand{\showtitle}{\begin{frame}\titlepage
+  \IfFileExists{pic/Nankai_Logo.pdf}{\centering\includegraphics[height=1.6cm]{pic/Nankai_Logo.pdf}\par}{}\end{frame}}
+\newcommand{\thanksframe}{\begin{frame}\centering
+  {\closingface\fontsize{56}{68}\selectfont\color{nankai}谢谢\par}\end{frame}}
+\title[研究问题]{研究问题}
+\author{}\institute{}\date{}
+\begin{document}
+\kaishu
+\showtitle
+\section{问题}
+\begin{frame}{问题与证据}
+用一张图或一个例子引出要回答的问题。
+\end{frame}
+\thanksframe
+\end{document}
