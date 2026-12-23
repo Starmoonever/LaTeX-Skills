@@ -105,6 +105,8 @@ foreach ($pass in 1..2) {
 
 [文档写作与数学排版](skills/latex-pdf/references/writing.md) · [南开主题与汇报设计](skills/nankai-beamer/references/presentation.md) · [编译、SyncTeX 与版本归档](skills/latex-pdf/references/workflow.md)
 
+## 效果预览
+
 <table>
 <tr>
 <td width="52%" rowspan="2"><a href="examples/latex-pdf/paper.pdf"><img src="images/handout.png" alt="讲义首页，包含目录、散点图和最小二乘推导"></a></td>
