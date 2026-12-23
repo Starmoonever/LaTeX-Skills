@@ -6,8 +6,8 @@ Two independent Codex skills for LaTeX documents and Nankai Beamer presentations
 
 | Skill | 适合制作 | 示例 |
 | --- | --- | --- |
-| [`$latex-pdf`](skills/latex-pdf/SKILL.md) | 论文、讲义、笔记、习题和数学证明，默认 A4 | 线性回归模型与最小二乘估计 · [PDF](examples/latex-pdf/paper.pdf) · [源码](examples/latex-pdf) |
-| [`$nankai-beamer`](skills/nankai-beamer/SKILL.md) | 课程展示、论文汇报和答辩，默认 4:3，内置南开经院原版主题和校徽 | 从线性回归到因果推断 · [PDF](examples/nankai-beamer/slides.pdf) · [源码](examples/nankai-beamer) |
+| [`$latex-pdf`](skills/latex-pdf/SKILL.md) | 论文、讲义、笔记、习题和数学证明，默认 A4 | Metropolis–Hastings 算法与后验抽样 · [PDF](examples/latex-pdf/paper.pdf) · [源码](examples/latex-pdf) |
+| [`$nankai-beamer`](skills/nankai-beamer/SKILL.md) | 课程展示、论文汇报和答辩，默认 4:3，内置南开经院原版主题和校徽 | 用马尔可夫链估计后验概率 · [PDF](examples/nankai-beamer/slides.pdf) · [源码](examples/nankai-beamer) |
 
 ## 安装
 
@@ -109,11 +109,11 @@ foreach ($pass in 1..2) {
 
 <table>
 <tr>
-<td width="52%" rowspan="2"><a href="examples/latex-pdf/paper.pdf"><img src="images/handout.png" alt="讲义首页，包含目录、散点图和最小二乘推导"></a></td>
-<td width="48%"><a href="examples/nankai-beamer/slides.pdf"><img src="images/title.png" alt="南开经院 Beamer 封面与校徽"></a></td>
+<td width="52%" rowspan="2"><a href="examples/latex-pdf/paper.pdf"><img src="images/handout.png" alt="MH 算法单页讲义，展示抛硬币的后验概率与抽样步骤"></a></td>
+<td width="48%"><a href="examples/nankai-beamer/slides.pdf"><img src="images/title.png" alt="Metropolis–Hastings 算法的南开经院 Beamer 封面"></a></td>
 </tr>
 <tr>
-<td><a href="examples/nankai-beamer/slides.pdf"><img src="images/talk.png" alt="展示页，比较两组学生的前后测分数"></a></td>
+<td><a href="examples/nankai-beamer/slides.pdf"><img src="images/talk.png" alt="MH 抽样直方图与后验密度曲线"></a></td>
 </tr>
 </table>
 

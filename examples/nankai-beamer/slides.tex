@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 \documentclass[UTF8,11pt,aspectratio=43,fontset=windows]{ctexbeamer}
 \usepackage{NankaiBeamer}
-\usepackage{booktabs,tikz}
+\usepackage{tikz}
 \usefonttheme{professionalfonts}
 \input{fonts.tex}
 \setCJKsansfont{KaiTi}
@@ -20,96 +20,96 @@
   \IfFileExists{pic/Nankai_Logo.pdf}{\centering\includegraphics[height=1.6cm]{pic/Nankai_Logo.pdf}\par}{}\end{frame}}
 \newcommand{\thanksframe}{\begin{frame}\centering
   {\closingface\fontsize{56}{68}\selectfont\color{nankai}谢谢\par}\end{frame}}
-\title[从线性回归到因果推断]{从线性回归到因果推断}
-\subtitle{一门辅导课究竟提高了多少分？}
-\author[计量经济学]{计量经济学}
-\institute[课堂讨论]{课堂讨论}
+
+\definecolor{ink}{HTML}{451644}
+\definecolor{tealblue}{HTML}{00796E}
+% Beta(8,4) posterior density
+\newcommand{\betapath}{plot[domain=0:1,samples=101]
+  (\x,{1320*\x*\x*\x*\x*\x*\x*\x*(1-\x)*(1-\x)*(1-\x)})}
+% Each height is count / (10000 * 0.04). Random(2026), Gaussian proposal followed by a uniform draw at every step.
+\newcommand{\histogram}{%
+  \foreach \i/\cnt in {0/0,1/0,2/0,3/0,4/0,5/5,6/24,7/23,8/60,9/178,10/219,11/318,12/546,13/735,14/814,15/1007,16/1078,17/1214,18/1074,19/974,20/835,21/547,22/276,23/73,24/0}{
+    \fill[tealblue!36] ({.04*\i},0) rectangle ({.04*(\i+1)},{\cnt/400});
+    \draw[white,line width=.35pt] ({.04*\i},0) -- ({.04*\i},{\cnt/400});}}
+\newcommand{\axesposterior}{%
+  \foreach \v in {1,2,3}{
+    \draw[ink!14] (0,\v)--(1,\v);
+    \node[left=2pt] at (0,\v) {\footnotesize $\v$};}
+  \draw[ink!65] (0,3.25)--(0,0)--(1,0);
+  \foreach \u in {0,0.2,0.4,0.6,0.8,1}{
+    \draw[ink!60] (\u,0)--++(0,-.08);
+    \node[below=2pt] at (\u,0) {\footnotesize $\u$};}
+  \node[above] at (0,3.23) {\footnotesize $\pi(p)$};
+  \node[right] at (1,0) {\small $p$};}
+\newcommand{\postplot}[2]{%
+  \begin{tikzpicture}[x=#1,y=#2]
+  \histogram
+  \axesposterior
+  \draw[ink,line width=1.2pt,line join=round] \betapath;
+  \draw[orange!85!black,densely dashed,thick] (.5,0)--(.5,3.18);
+  \node[anchor=east,text=orange!80!black] at (.49,3.12) {\footnotesize $p=0.5$};
+  \draw[ink,line width=1.2pt] (.045,2.48)--(.115,2.48);
+  \node[right] at (.122,2.48){\footnotesize 精确后验密度};
+  \fill[tealblue!40] (.045,1.73) rectangle (.115,1.97);
+  \node[right] at (.122,1.85){\footnotesize MH 样本密度};
+  \end{tikzpicture}}
+
+\title[MH 算法]{Metropolis--Hastings 算法}
+\subtitle{用马尔可夫链估计后验概率}
+\author{随机过程}
+\institute{计算统计}
 \date{}
-\definecolor{jade}{HTML}{00736A}
+
 \begin{document}
 \kaishu
 \showtitle
-\begin{frame}{从一个分差出发}
-\tableofcontents
-\end{frame}
-\section{观察差异}
-\begin{frame}{参加辅导课的学生高了 8 分}
-期末测验满分 100 分。按是否参加辅导分组，比较平均分。
+
+\section{抛硬币}
+\begin{frame}{10 次抛掷中有 7 次正面}
+设每次抛出正面的概率为 $p$，各次抛掷相互独立。
+\medskip
 \begin{center}
-\begin{tabular}{lrr}
-\toprule
-组别 & 人数 & 期末均分\\
-\midrule
-参加辅导 & 30 & 75\\
-未参加辅导 & 30 & 67\\
-\bottomrule
-\end{tabular}
-\end{center}
-若 $D_i$ 表示是否参加辅导，回归 $Y_i=a+bD_i+u_i$ 得到
-\[
-  \hat b=75-67=\textcolor{nankai}{8}.
-\]
-这个分差有多少来自辅导课，又有多少来自入学时的差异？
-\vfill{\scriptsize 课堂构造数据，两组共 60 人，前后测为同一批学生。}
-\end{frame}
-\section{构造反事实}
-\begin{frame}{两组学生的起点相差 2 分}
-\begin{center}
-\begin{tikzpicture}[x=5.2cm,y=.23cm]
-\foreach \h in {60,65,70,75}{
-\draw[black!16] (0,\h)--(1,\h);
-\node[left=12pt] at (0,\h){\scriptsize\h};}
-\draw[nankai,very thick] (0,60)--(1,75) node[right]{\small 参加辅导};
-\draw[jade,very thick] (0,62)--(1,67) node[right]{\small 未参加辅导};
-\foreach \x/\y in {0/60,1/75}{\fill[nankai] (\x,\y) circle (2.3pt);}
-\foreach \x/\y in {0/62,1/67}{\fill[jade] (\x,\y) circle (2.3pt);}
-\node[below] at (0,58){前测};
-\node[below] at (1,58){后测};
+\begin{tikzpicture}[x=.99cm]
+  \foreach \i in {0,1,3,4,6,7,9}
+    \node[circle,fill=nankai,text=white,minimum size=8mm] at (\i,0) {正};
+  \foreach \i in {2,5,8}
+    \node[circle,draw=nankai!60,text=nankai,minimum size=8mm] at (\i,0) {反};
 \end{tikzpicture}
 \end{center}
-参加组从 60 分升至 75 分，未参加组从 62 分升至 67 分。两组都在进步，如何估计参加组没有上课时的成绩？
-\end{frame}
-\begin{frame}{如果没有辅导，参加组会考多少分？}
-\begin{block}{平行趋势假设}
-如果没有辅导，参加组和未参加组的平均分变化应当相同。
-\end{block}
 \medskip
-未参加组提高了 $67-62=5$ 分。按这个变化推算，参加组没有上课时的期末均分为
+取均匀先验，观察数据后得到的后验密度为
 \[
- \widehat{Y}_{\text{参加组},\,\text{后测}}(0)=60+5=65.
+  \pi(p)=1320\,p^7(1-p)^3,\qquad 0<p<1.
 \]
-实际均分是 75 分，比推算值多了 \textcolor{nankai}{10 分}。
+\centering\color{nankai}现在有多大把握认为 $p>0.5$？
 \end{frame}
-\section{解释估计}
-\begin{frame}{双重差分估计为 10 分}
+
+\section{MH 抽样}
+\begin{frame}{接受新值，还是留在原处？}
+在当前值 $x$ 上加一个随机扰动，得到候选值 $y$。
 \[
- \hat\tau=(75-60)-(67-62)=\textcolor{nankai}{10}.
+ y=x+\varepsilon,\qquad \varepsilon\sim N(0,0.2^2).
 \]
-\begin{center}
-\begin{tabular}{lrrr}
-\toprule
-组别 & 前测 & 后测 & 变化\\
-\midrule
-参加辅导 & 60 & 75 & $+15$\\
-未参加辅导 & 62 & 67 & $+5$\\
-\midrule
-组间差距 & $-2$ & $+8$ & $+10$\\
-\bottomrule
-\end{tabular}
-\end{center}
-这也解释了两个估计的差别。参加组起初低 2 分，期末领先 8 分，差距一共改变了 10 分。
-\end{frame}
-\begin{frame}{什么情况下会高估辅导效果？}
-假设参加组同时获得额外练习资料，即使没有辅导课，这些资料也会让他们多提高 3 分。
 \medskip
-\begin{itemize}
-\item 此时参加组的无辅导成绩应为 $60+5+3=68$ 分。
-\item 若其他条件不变，辅导效果只有 $75-68=7$ 分。
-\end{itemize}
+
+若 $y$ 超出 $(0,1)$，就留在原处。否则，接受概率为
+\[
+  \alpha(x,y)=\min\left\{1,\frac{\pi(y)}{\pi(x)}\right\}.
+\]
 \medskip
-\begin{block}{识别条件}
-只有一期前测，无法观察两组此前的变化趋势。解释 10 分这个估计时，还需排查同期干预、提前反应和组间影响。
-\end{block}
+
+\textcolor{nankai}{举例}\quad 当前值为 $0.70$，候选值为 $0.45$，接受概率约为 $0.28$。
+若均匀随机数 $U=0.40>0.28$，就留在原处，再记录一次 $0.70$。
 \end{frame}
+
+\section{模拟结果}
+\begin{frame}{有多少个状态落在虚线右侧？}
+\centering
+\postplot{9.6cm}{1.05cm}\par
+\medskip
+\raggedright
+从 $0.5$ 出发，舍弃前 $1\,000$ 步。随后 $10\,000$ 步中有 $8\,958$ 步落在虚线右侧。MH 估计值为 \textcolor{nankai}{$89.58\%$}，积分结果约为 $88.67\%$。
+\end{frame}
+
 \thanksframe
 \end{document}
