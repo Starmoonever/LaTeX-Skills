@@ -9,16 +9,6 @@ Two independent Codex skills for LaTeX documents and Nankai Beamer presentations
 | [`$latex-pdf`](skills/latex-pdf/SKILL.md) | 论文、讲义、笔记、习题和数学证明，默认 A4 | 线性回归模型与最小二乘估计 · [PDF](examples/latex-pdf/paper.pdf) · [源码](examples/latex-pdf) |
 | [`$nankai-beamer`](skills/nankai-beamer/SKILL.md) | 课程展示、论文汇报和答辩，默认 4:3，内置南开经院原版主题和校徽 | 从线性回归到因果推断 · [PDF](examples/nankai-beamer/slides.pdf) · [源码](examples/nankai-beamer) |
 
-<table>
-<tr>
-<td width="52%" rowspan="2"><a href="examples/latex-pdf/paper.pdf"><img src="images/handout.png" alt="讲义首页，包含目录、散点图和最小二乘推导"></a></td>
-<td width="48%"><a href="examples/nankai-beamer/slides.pdf"><img src="images/title.png" alt="南开经院 Beamer 封面与校徽"></a></td>
-</tr>
-<tr>
-<td><a href="examples/nankai-beamer/slides.pdf"><img src="images/talk.png" alt="展示页，比较两组学生的前后测分数"></a></td>
-</tr>
-</table>
-
 ## 安装
 
 1. **准备编译环境。** 安装一套带 XeLaTeX 的 [MiKTeX](https://miktex.org/download)、[TeX Live 或 MacTeX](https://www.latex-project.org/get/)。默认模板使用 `ctex`、中文字体、TeX Gyre Pagella 和 Pagella Math。初始化和构建脚本使用 Python 3.10+ 标准库。自动验版需要 Poppler，VS Code 与 LaTeX Workshop 可选。
@@ -114,6 +104,16 @@ foreach ($pass in 1..2) {
 </details>
 
 [文档写作与数学排版](skills/latex-pdf/references/writing.md) · [南开主题与汇报设计](skills/nankai-beamer/references/presentation.md) · [编译、SyncTeX 与版本归档](skills/latex-pdf/references/workflow.md)
+
+<table>
+<tr>
+<td width="52%" rowspan="2"><a href="examples/latex-pdf/paper.pdf"><img src="images/handout.png" alt="讲义首页，包含目录、散点图和最小二乘推导"></a></td>
+<td width="48%"><a href="examples/nankai-beamer/slides.pdf"><img src="images/title.png" alt="南开经院 Beamer 封面与校徽"></a></td>
+</tr>
+<tr>
+<td><a href="examples/nankai-beamer/slides.pdf"><img src="images/talk.png" alt="展示页，比较两组学生的前后测分数"></a></td>
+</tr>
+</table>
 
 ## 许可
 
